@@ -6,9 +6,9 @@ import Reveal from "@/components/Reveal";
 
 const proofCards = [
   {
-    title: "lift in key funnel completion",
-    metric: "+53%",
-    context: "D2C education platform with 30,000 users",
+    title: "outcome prediction accuracy",
+    metric: "88%",
+    context: "Across all clients so far",
   },
   {
     title: "to A/B test convergence",
