@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Advisors from "@/components/Advisors";
 import Results from "@/components/Results";
-import AccuracyLadder from "@/components/AccuracyLadder";
 import Outcomes from "@/components/Outcomes";
 import ModelPipeline from "@/components/ModelPipeline";
 import VariantPrediction from "@/components/VariantPrediction";
@@ -26,7 +25,6 @@ export default function Home() {
       <VariantPrediction />
       <CohortFriction />
       <ModelPipeline />
-      <AccuracyLadder />
       <FAQ />
       <Footer />
       <ScrollTracker />
