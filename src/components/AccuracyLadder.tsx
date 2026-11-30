@@ -10,9 +10,9 @@ import Reveal from "@/components/Reveal";
  * coin flip line sits at exactly half the plot height.
  */
 const STEPS = [
-  { label: "Base model", value: 63, bar: "bg-primary/30" },
-  { label: "+ real shopper data", value: 75, bar: "bg-primary/70" },
-  { label: "+ arrival personas", value: 88, bar: "bg-primary" },
+  { label: "Qwen3.5\u20114B untrained", value: 63, bar: "bg-primary/30" },
+  { label: "+ public data", value: 75, bar: "bg-primary/70" },
+  { label: "+ first-party customer data", value: 88, bar: "bg-primary" },
 ];
 
 const TICKS = [0, 25, 50, 75, 100];
@@ -60,7 +60,7 @@ const AccuracyLadder = () => {
           <div ref={ref} className="w-full lg:max-w-2xl lg:justify-self-end">
             <figure
               role="img"
-              aria-label="Outcome prediction accuracy across all clients: base model 63%, calibrated on real shopper data 75%, with arrival-route personas 88%. Coin flip is 50%."
+              aria-label="Outcome prediction accuracy across all clients: Qwen3.5-4B untrained 63%, trained on public data 75%, trained on first-party customer data 88%. Coin flip is 50%."
               className="flex"
             >
               {/* Y axis ticks */}
