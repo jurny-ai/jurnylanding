@@ -94,10 +94,13 @@ interface Geometry {
   count: number;
 }
 
-/** Everything is placed in stage pixels. Landscape flows left to right under
- *  the copy; portrait flows top to bottom. */
-function geometry(W: number, H: number): Geometry {
+/** Everything is placed in stage pixels, inside the free band between the
+ *  step copy (top) and the progress rail (bottom), so it never runs into
+ *  either however short the screen is. Landscape flows left to right;
+ *  portrait flows top to bottom. */
+function geometry(W: number, H: number, top: number, bottom: number): Geometry {
   const portrait = W < H * 0.9;
+  const span = Math.max(1, bottom - top);
   if (!portrait) {
     // Columns match the progress rail at the bottom (the max-w-7xl container,
     // three segments with a 20px gap), so each step's visual sits above its
@@ -109,30 +112,46 @@ function geometry(W: number, H: number): Geometry {
     const c = (Wi - 2 * gap) / 3;
     const col = (k: number) => ({ x0: ox + k * (c + gap), x1: ox + k * (c + gap) + c, mid: ox + k * (c + gap) + c / 2 });
     const [c1, c2, c3] = [col(0), col(1), col(2)];
-    const ys = [0.37, 0.57, 0.77];
+    // Leave room above the top bar for its legend.
+    const cy = top + 14 + (span - 14) / 2;
+    const s = span - 14;
+    const ys = [-0.36, 0, 0.36].map((f) => cy + f * s);
+    const half = 0.1 * s;
     // Ship group: door letter, door, strip, then the counter on the right.
     const doorX = c3.x0 + 40;
     const stripX0 = doorX + 25;
     const stripX1 = c3.x1 - 130;
     return {
       portrait,
-      sources: SOURCES.map((_, k) => ({ x: c1.mid + 40, y: (0.375 + k * 0.13) * H })),
-      sourceR: 0.035 * H,
-      crowd: { x: c2.mid, y: 0.57 * H, r: Math.min(0.17 * H, c * 0.4) },
-      doors: ys.map((y) => ({ x: doorX, y: y * H, len: 0.13 * H })),
-      strips: ys.map((y) => ({ x0: stripX0, x1: stripX1, y0: (y - 0.055) * H, y1: (y + 0.055) * H })),
+      sources: SOURCES.map((_, k) => ({ x: c1.mid + 40, y: cy + (k - 1.5) * 0.236 * s })),
+      sourceR: Math.min(0.064 * s, 30),
+      crowd: { x: c2.mid, y: cy, r: Math.min(0.31 * s, c * 0.4) },
+      doors: ys.map((y) => ({ x: doorX, y, len: 0.236 * s })),
+      strips: ys.map((y) => ({ x0: stripX0, x1: stripX1, y0: y - half, y1: y + half })),
       dot: Math.max(2, Math.min(3, Wi / 500)),
       count: 540,
     };
   }
+
+  // Portrait, top to bottom: sources row with labels, the crowd, the doors,
+  // the bars, then counters (and the winner's check) under the bars.
   const xs = [0.18, 0.5, 0.82];
+  const sourceR = Math.min(0.055 * W, 0.05 * span);
+  const sourcesY = top + sourceR + 2;
+  const sourcesEnd = sourcesY + sourceR + 26; // dots plus their label
+  const stripsBottom = bottom - 64; // counter and check sit below the bars
+  const stripsTop = stripsBottom - Math.min(140, 0.27 * span);
+  const doorsY = stripsTop - 22;
+  const crowdTop = sourcesEnd + 8;
+  const crowdBottom = doorsY - 34; // clear of the door letters
+  const crowdR = Math.max(24, Math.min(0.24 * W, (crowdBottom - crowdTop) / 2));
   return {
     portrait,
-    sources: SOURCES.map((_, k) => ({ x: (0.14 + k * 0.24) * W, y: 0.27 * H })),
-    sourceR: 0.055 * W,
-    crowd: { x: 0.5 * W, y: 0.43 * H, r: Math.min(0.24 * W, 0.105 * H) },
-    doors: xs.map((x) => ({ x: x * W, y: 0.615 * H, len: 0.24 * W })),
-    strips: xs.map((x) => ({ x0: (x - 0.12) * W, x1: (x + 0.12) * W, y0: 0.645 * H, y1: 0.8 * H })),
+    sources: SOURCES.map((_, k) => ({ x: (0.14 + k * 0.24) * W, y: sourcesY })),
+    sourceR,
+    crowd: { x: 0.5 * W, y: (crowdTop + crowdBottom) / 2, r: crowdR },
+    doors: xs.map((x) => ({ x: x * W, y: doorsY, len: 0.24 * W })),
+    strips: xs.map((x) => ({ x0: (x - 0.12) * W, x1: (x + 0.12) * W, y0: stripsTop, y1: stripsBottom })),
     dot: 2,
     count: 378,
   };
@@ -527,12 +546,24 @@ function Overlays({ g, refs }: { g: Geometry; refs: OverlayRefs }) {
   );
 }
 
+/** All three sentences share one grid cell, so the block is always as tall as
+ *  the longest one and the stage below never shifts when the step changes. */
 function StepCopy({ active }: { active: number }) {
-  const step = STEPS[active];
   return (
-    <p key={step.n} className="crowd-label text-balance text-lg leading-snug text-white/90 sm:text-2xl sm:leading-snug">
-      {step.body}
-    </p>
+    <div className="grid">
+      {STEPS.map((step, i) => (
+        <p
+          key={step.n}
+          aria-hidden={i !== active}
+          className={cn(
+            "col-start-1 row-start-1 text-balance text-lg leading-snug text-white/90 sm:text-2xl sm:leading-snug",
+            i === active ? "crowd-label" : "invisible"
+          )}
+        >
+          {step.body}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -573,19 +604,43 @@ const FOLLOW_MS = 130;
    settled frame is identical to the last one and the loop can sleep. */
 const STILL_FROM = TEST.start + TEST.spread + TEST.dur * 0.15;
 
-function useSize(ref: React.RefObject<HTMLElement>) {
-  const [size, setSize] = useState({ w: 0, h: 0 });
+interface Layout {
+  w: number;
+  h: number;
+  top: number; // free band for the animation, in stage pixels
+  bottom: number;
+}
+
+/** Stage size plus the free band between the copy and the rail. */
+function useLayout(
+  stageRef: React.RefObject<HTMLElement>,
+  copyRef: React.RefObject<HTMLElement>,
+  railRef: React.RefObject<HTMLElement>
+) {
+  const [layout, setLayout] = useState<Layout>({ w: 0, h: 0, top: 0, bottom: 0 });
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const ro = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      setSize({ w: Math.round(width), h: Math.round(height) });
-    });
-    ro.observe(node);
+    const stage = stageRef.current;
+    const copy = copyRef.current;
+    const rail = railRef.current;
+    if (!stage || !copy || !rail) return;
+    const measure = () => {
+      const s = stage.getBoundingClientRect();
+      const next = {
+        w: Math.round(s.width),
+        h: Math.round(s.height),
+        top: Math.round(copy.getBoundingClientRect().bottom - s.top + 20),
+        bottom: Math.round(rail.getBoundingClientRect().top - s.top - 12),
+      };
+      setLayout((prev) =>
+        prev.w === next.w && prev.h === next.h && prev.top === next.top && prev.bottom === next.bottom ? prev : next
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    [stage, copy, rail].forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [ref]);
-  return size;
+  }, [stageRef, copyRef, railRef]);
+  return layout;
 }
 
 /**
@@ -597,8 +652,13 @@ function useSize(ref: React.RefObject<HTMLElement>) {
 function Stage({ wrapRef }: { wrapRef?: React.RefObject<HTMLDivElement> }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const size = useSize(stageRef);
-  const g = useMemo(() => (size.w && size.h ? geometry(size.w, size.h) : null), [size.w, size.h]);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const size = useLayout(stageRef, copyRef, railRef);
+  const g = useMemo(
+    () => (size.w && size.h && size.bottom > size.top ? geometry(size.w, size.h, size.top, size.bottom) : null),
+    [size.w, size.h, size.top, size.bottom]
+  );
   const scene = useMemo(() => (g ? buildScene(g) : null), [g]);
   const refs = useRef<OverlayRefs>(emptyOverlayRefs()).current;
   const [active, setActive] = useState(wrapRef ? 0 : 2);
@@ -710,20 +770,20 @@ function Stage({ wrapRef }: { wrapRef?: React.RefObject<HTMLDivElement> }) {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       {g && <Overlays g={g} refs={refs} />}
 
-      <div className="container relative mx-auto px-4 pt-8 sm:px-6 sm:pt-12">
+      <div ref={copyRef} className="container relative mx-auto px-4 pt-8 sm:px-6 sm:pt-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl">
               From idea to winner.
             </h2>
-            <div className="mt-3 min-h-[4.5rem] sm:mt-5">
+            <div className="mt-3 sm:mt-5">
               <StepCopy active={active} />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container absolute inset-x-0 bottom-0 mx-auto px-4 pb-6 sm:px-6 sm:pb-10">
+      <div ref={railRef} className="container absolute inset-x-0 bottom-0 mx-auto px-4 pb-6 sm:px-6 sm:pb-10">
         <div className="mx-auto max-w-7xl">
           <Rail active={active} refs={refs} />
         </div>
