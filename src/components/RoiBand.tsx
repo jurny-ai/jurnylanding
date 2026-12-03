@@ -100,10 +100,12 @@ const RoiBand = () => {
   return (
     <section
       id="roi"
-      className="scroll-mt-14 bg-primary py-14 text-primary-foreground sm:scroll-mt-16 sm:py-20 lg:py-24"
+      className="scroll-mt-14 bg-primary pb-14 text-primary-foreground sm:scroll-mt-16 sm:pb-20 lg:pb-24"
     >
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* Divider from How it works, which shares this blue. */}
+        <div className="mx-auto max-w-7xl border-t border-white/30" aria-hidden="true" />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 pt-14 sm:pt-20 lg:grid-cols-2 lg:gap-14 lg:pt-24">
           <Reveal>
             <h2 className="flex flex-col gap-3">
               <span className="text-7xl font-medium leading-none tracking-[-0.05em] text-highlight tabular-nums sm:text-8xl xl:text-[8.5rem]">
@@ -168,9 +170,6 @@ const RoiBand = () => {
                 value={lose}
                 onChange={setLose}
               />
-              <p className="border-t border-border pt-4 text-sm text-muted-foreground">
-                At this traffic, a live test takes about {weeks} {weeks === 1 ? "week" : "weeks"} to call.
-              </p>
             </div>
           </Reveal>
         </div>
