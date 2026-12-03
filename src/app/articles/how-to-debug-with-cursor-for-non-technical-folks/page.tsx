@@ -57,7 +57,7 @@ export default function IFoundAIssueNowWhatPage() {
       </div>
       <p className="text-foreground/90 leading-relaxed">
         To learn more about how Jurny generates insights like these,{" "}
-        <Link href="/#model" className="text-primary underline underline-offset-4">
+        <Link href="/#how" className="text-primary underline underline-offset-4">
           click here
         </Link>
         .
