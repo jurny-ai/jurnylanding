@@ -20,12 +20,12 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { track } from "@/lib/analytics";
-import QualificationFlow from "@/components/QualificationFlow";
 
 const SECTION_LINKS = [
-  { label: "A/B prediction", id: "ab-prediction" },
-  { label: "Cohort friction", id: "cohort-friction" },
-  { label: "How it works", id: "model" },
+  { label: "Results", id: "results" },
+  { label: "How it works", id: "how" },
+  { label: "ROI", id: "roi" },
+  { label: "Accuracy", id: "proof" },
   { label: "FAQ", id: "faq" },
 ] as const;
 
@@ -88,18 +88,12 @@ const VIDEO_LINKS: {
 ];
 
 const DASHBOARD_SIGNIN_URL = "https://dashboard.usejurny.com";
+const DEMO_URL = "https://calendly.com/jurny-ai/new-meeting";
 
 const Header = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [qualificationOpen, setQualificationOpen] = useState(false);
-
-  const openQualification = (location: "header" | "header_mobile") => {
-    track("qualification_started", { location });
-    setMenuOpen(false);
-    setQualificationOpen(true);
-  };
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -265,9 +259,14 @@ const Header = () => {
           <Button
             size="sm"
             className="hidden h-9 rounded-none bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90 md:inline-flex"
-            onClick={() => openQualification("header")}
+            asChild
           >
-            Try for free
+            <a
+              href={DEMO_URL}
+              onClick={() => track("cta_clicked", { location: "header", label: "Book a Demo" })}
+            >
+              Book a demo
+            </a>
           </Button>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -398,10 +397,15 @@ const Header = () => {
                 <SheetClose asChild>
                   <Button
                     className="w-full rounded-none bg-primary h-12 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-                    onClick={() => openQualification("header_mobile")}
+                    asChild
                   >
-                    Try for free
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <a
+                      href={DEMO_URL}
+                      onClick={() => track("cta_clicked", { location: "header_mobile", label: "Book a Demo" })}
+                    >
+                      Book a demo
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
                   </Button>
                 </SheetClose>
               </div>
@@ -409,7 +413,6 @@ const Header = () => {
           </Sheet>
         </nav>
       </div>
-      <QualificationFlow open={qualificationOpen} onOpenChange={setQualificationOpen} />
     </header>
   );
 };

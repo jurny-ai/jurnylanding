@@ -20,11 +20,6 @@ const faqs = [
       "Directional means Jurny calls which variant wins and roughly how far apart they are, not an exact conversion rate. We calibrate against tests you have already run, so you can see how the model performed on your own history before you rely on it for the next one.",
   },
   {
-    question: "What is the difference between population and individual modeling?",
-    answer:
-      "The population layer captures how your whole customer base behaves, including segment sizes, behavioral distributions, and price sensitivity. That is what predicts an experiment. The individual layer is one customer with memory, constraints, and intent. That is what explains why a specific cohort dropped off.",
-  },
-  {
     question: "What data do you need to build the model?",
     answer:
       "Whatever you already have. Interviews, support tickets, reviews, session notes, and survey verbatims on the qualitative side, plus funnel analytics, session replay, order history, and past experiment results on the quantitative side. More evidence sharpens the model, but you do not need all of it to start.",

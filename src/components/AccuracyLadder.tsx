@@ -10,9 +10,9 @@ import Reveal from "@/components/Reveal";
  * coin flip line sits at exactly half the plot height.
  */
 const STEPS = [
-  { label: "Qwen3.5\u20114B untrained", value: 63, bar: "bg-primary/30" },
+  { label: "Claude Opus 5.5", value: 63, bar: "bg-primary/30" },
   { label: "+ public data", value: 75, bar: "bg-primary/70" },
-  { label: "+ first-party customer data", value: 88, bar: "bg-primary" },
+  { label: "+ your first-party data", value: 89, bar: "bg-primary" },
 ];
 
 const TICKS = [0, 25, 50, 75, 100];
@@ -43,24 +43,21 @@ const AccuracyLadder = () => {
 
   return (
     <section
-      id="accuracy"
+      id="proof"
       className="scroll-mt-14 border-b border-border bg-background py-14 sm:scroll-mt-16 sm:py-20"
     >
       <div className="container mx-auto px-4 sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
           <Reveal>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
-              Model accuracy
-            </p>
             <h2 className="max-w-md text-3xl font-medium leading-[1.02] tracking-[-0.04em] text-foreground sm:text-5xl">
-              Each training step raised accuracy.
+              Every training step raises accuracy.
             </h2>
           </Reveal>
 
           <div ref={ref} className="w-full lg:max-w-2xl lg:justify-self-end">
             <figure
               role="img"
-              aria-label="Outcome prediction accuracy across all clients: Qwen3.5-4B untrained 63%, trained on public data 75%, trained on first-party customer data 88%. Coin flip is 50%."
+              aria-label="Outcome prediction accuracy across all clients: Claude Opus 5.5 63%, trained on public data 75%, trained on your first-party data 89%. Coin flip is 50%."
               className="flex"
             >
               {/* Y axis ticks */}
