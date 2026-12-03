@@ -12,27 +12,27 @@ const faqs = [
   {
     question: "Does this replace live A/B testing?",
     answer:
-      "It changes what goes into it. Jurny tests every variant in a day, so the losers are cut before any real customer sees them. Ship the winner straight away, or confirm it with a live test on that one variant.",
+      "No. Jurny decides which ideas deserve live traffic. You keep testing, but only the variants likely to win, so your test calendar goes to the ideas that matter.",
   },
   {
-    question: "How accurate is a directional prediction?",
+    question: "How accurate are the predictions?",
     answer:
-      "Directional means Jurny calls which variant wins and roughly how far apart they are, not an exact conversion rate. We calibrate against tests you have already run, so you can see how the model performed on your own history before you rely on it for the next one.",
+      "Across clients so far, Jurny predicts whether a test will win or lose 89% of the time. Before you rely on it, we check it against tests you\u2019ve already run. Every prediction comes with a confidence level, so you know which calls to trust and which to run live.",
   },
   {
     question: "What data do you need?",
     answer:
-      "Whatever you already have. Analytics, session replays, reviews and surveys are the usual starting points, and order history, support tickets, interviews and past test results help too. More data sharpens the model, but one or two sources is enough to start.",
+      "We start with a minimum set of data, so you see results fast. Each source you add, from analytics and session replay to past A/B test results, reviews and support tickets, makes the model more accurate.",
   },
   {
     question: "Where do the cohorts come from?",
     answer:
-      "Your own data. Jurny groups customers by how they actually behave, not from a stock list of personas, and you can add the segments your team already reports on.",
+      "Your own segments. We build cohorts the way your team already cuts results: new vs. repeat, guest vs. signed-in, traffic source, device, loyalty tier. Each cohort is sized to your real traffic, so results reflect your actual customer mix.",
   },
   {
     question: "Does Jurny actually use the product, or just analyze screens?",
     answer:
-      "It uses the product. Each simulated customer clicks through your live site, staging build or prototype trying to get something done, like picking a size or checking out, and every finding links to the session that produced it.",
+      "It uses the product. Jurny\u2019s model of your customer population browses your site the way your customers would: it searches, picks sizes, adds to cart and checks out, in the control and the variant independently. That\u2019s how it can tell you where a step breaks and who it breaks for, not just that it broke.",
   },
 ];
 

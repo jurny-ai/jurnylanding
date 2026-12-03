@@ -35,7 +35,7 @@ const STEPS = [
     n: "03",
     label: "Ship",
     title: "Ship the winner.",
-    body: "You know which version wins before a single real visitor sees it.",
+    body: "Only the likely winners get live traffic.",
   },
 ];
 
