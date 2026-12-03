@@ -1,8 +1,8 @@
 import Reveal from "@/components/Reveal";
 
 const STATS = [
-  { value: "1 day", label: "to a decision at a US enterprise retailer" },
-  { value: "89%", label: "of test outcomes predicted correctly" },
+  { value: "1 day", label: "to a decision at an enterprise retailer" },
+  { value: "89%", label: "accuracy on predicting test outcomes" },
   { value: "0", label: "real customers exposed" },
 ];
 

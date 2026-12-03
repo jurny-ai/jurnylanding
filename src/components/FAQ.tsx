@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "Does this replace live A/B testing?",
     answer:
-      "No. Jurny runs before the test, not instead of it. It scores every variant in hours so you put live traffic behind the two with a real chance, and the live test still confirms the winner.",
+      "It changes what goes into it. Jurny tests every variant in a day, so the losers are cut before any real customer sees them. Ship the winner straight away, or confirm it with a live test on that one variant.",
   },
   {
     question: "How accurate is a directional prediction?",
@@ -20,19 +20,19 @@ const faqs = [
       "Directional means Jurny calls which variant wins and roughly how far apart they are, not an exact conversion rate. We calibrate against tests you have already run, so you can see how the model performed on your own history before you rely on it for the next one.",
   },
   {
-    question: "What data do you need to build the model?",
+    question: "What data do you need?",
     answer:
-      "Whatever you already have. Interviews, support tickets, reviews, session notes, and survey verbatims on the qualitative side, plus funnel analytics, session replay, order history, and past experiment results on the quantitative side. More evidence sharpens the model, but you do not need all of it to start.",
+      "Whatever you already have. Analytics, session replays, reviews and surveys are the usual starting points, and order history, support tickets, interviews and past test results help too. More data sharpens the model, but one or two sources is enough to start.",
   },
   {
     question: "Where do the cohorts come from?",
     answer:
-      "Your own data. Jurny derives cohorts from the behavior in your evidence rather than from a stock persona library, and you can add the segments your team already reports on so the findings line up with how you talk about customers.",
+      "Your own data. Jurny groups customers by how they actually behave, not from a stock list of personas, and you can add the segments your team already reports on.",
   },
   {
     question: "Does Jurny actually use the product, or just analyze screens?",
     answer:
-      "It uses the product. Each synthetic user clicks through prototypes, staging builds, or the live site to pursue a real goal, and every finding comes with the replayable session that produced it.",
+      "It uses the product. Each simulated customer clicks through your live site, staging build or prototype trying to get something done, like picking a size or checking out, and every finding links to the session that produced it.",
   },
 ];
 
