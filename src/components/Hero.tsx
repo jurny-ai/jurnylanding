@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import HeroDotGrid from "@/components/HeroDotGrid";
 import QualificationFlow from "@/components/QualificationFlow";
+import HeroDotGrid from "@/components/HeroDotGrid";
 import Reveal from "@/components/Reveal";
 import { ArrowRight } from "lucide-react";
 import { track } from "@/lib/analytics";
